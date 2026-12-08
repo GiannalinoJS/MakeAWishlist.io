@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MakeAWishlist – Create. Decorate. Share.</title>
+<meta name="description" content="Free, open-source wishlist creator. Export as PDF, PNG or JPG.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#c2475f">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="top"><a href="#/" class="logo">MakeAWishlist.io</a>
+<nav aria-label="Main"><a href="#/">Home</a><a href="#/create">Create Wishlist</a><a href="#/templates">Templates</a><a href="#/about">About</a><a href="https://github.com/GiannalinoJS/MakeAWishlist.io/">GitHub</a></nav></header>
+
+<main id="main-content" tabindex="-1">
+<section data-view="/" class="wrap">
+ <div class="hero"><div><h1>Create a wishlist</h1>
+ <p class="lead">Choose a template, add your wishes and export your list.</p>
+ <p class="row"><a class="btn p" href="#/create">Create your wishlist</a><a class="btn s" href="#/templates">Explore templates</a></p></div>
+ <div aria-hidden="true" id="heroPrev" class="heroPrev"></div></div>
+ <h2>Templates</h2><div class="grid tgrid" id="homeTpl"></div>
+ <div class="feat" hidden><div><h3>Add anything</h3><p>Add wishes by hand.</p></div><div><h3>Pick a look</h3><p>Switch templates any time; your wishes stay put.</p></div><div><h3>Export &amp; share</h3><p>PDF, PNG or JPG, rendered right in your browser.</p></div></div>
+</section>
+
+<section data-view="/templates" class="wrap"><h1>Templates</h1><p class="lead" id="catLine"></p><div class="grid tgrid" id="allTpl"></div></section>
+
+<section data-view="/about" class="wrap narrow"><h1>About</h1>
+<p>MakeAWishlist is free and open source (MIT). Everything runs in your browser: no accounts or custom image uploads. Wishlists are stored locally on your device.</p>
+</section>
+
+<section data-view="/create" class="editor">
+ <aside aria-label="Wishlist editor">
+  <h1 class="editor-heading">Wishlist editor</h1>
+  <label>Title<input maxlength="100" id="title" class="inp"></label>
+  <h2>Template</h2><div role="group" aria-label="Template" id="tplPick" class="pick"></div>
+  <label>Paper<select id="paper" class="inp"><option>A4</option><option>A5</option><option>Letter</option><option>Square</option><option>Custom</option></select></label>
+  <div id="custom" class="dimensions" hidden><label for="cw">Width px</label><input id="cw" type="number" min="300" max="2000" class="inp" aria-label="Width px"> × <label for="ch">Height px</label><input id="ch" type="number" min="300" max="3000" class="inp" aria-label="Height px"></div>
+  <div class="card"><h2 id="formTitle">Add a wish</h2>
+   <label for="wTitle">Wish name</label><input aria-required="true" aria-describedby="msg" aria-label="Wish name" maxlength="120" id="wTitle" class="inp" placeholder="Name *"><label for="wDesc">Description</label><textarea aria-label="Description" maxlength="300" id="wDesc" class="inp" rows="2" placeholder="Description"></textarea><label for="wPrice">Price</label><input aria-label="Price" maxlength="32" id="wPrice" class="inp" placeholder="Price (optional)">
+   <div id="wImg" class="small" hidden></div><p id="msg" class="err" role="status" aria-live="polite" aria-atomic="true"></p>
+   <button id="saveWish" class="btn p full" type="button">Add wish</button></div>
+  <div class="row"><button class="btn s" id="undo">Undo</button><button class="btn s" id="redo">Redo</button><button class="btn s" id="clear">Clear wishes</button></div><h2 id="wishHeading">Wishes</h2><ul aria-labelledby="wishHeading" id="wishList" class="wl"></ul>
+  <div class="row"><button id="expJson" class="btn s" type="button">Save project</button><button id="impJson" class="btn s" type="button">Open project</button><input id="impFile" type="file" accept="application/json,.json" hidden></div>
+ </aside>
+ <div>
+  <div class="row bar"><button class="btn p" data-exp="pdf">PDF</button><button class="btn p" data-exp="png">PNG</button><button class="btn p" data-exp="jpg">JPG</button><button class="btn s" id="copyBtn">Copy image</button><button class="btn s" id="shareBtn">Share</button></div>
+  <h2>Wishlist preview</h2><div id="preview" aria-hidden="true"></div><div id="textPreview" class="text-preview"></div>
+ </div>
+</section>
+</main>
+<footer><span>MakeAWishlist.io · <span>Free &amp; open source (MIT)</span></span><label class="language"><span>Language</span> <select id="language"><option lang="de" value="de">Deutsch</option><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option></select></label><label class="language text-size"><span>Text size</span> <select id="textSize"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option><option value="250">250%</option><option value="300">300%</option></select></label></footer>
+
+<script>
+
+[['vendor/html-to-image.js','https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js'],['vendor/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js']].forEach(function(l){var s=document.createElement('script');s.src=l[0];s.async=false;s.onerror=function(){var f=document.createElement('script');f.src=l[1];f.async=false;document.head.appendChild(f)};document.head.appendChild(s)});
+</script>
+<script src="templates.js"></script><script src="i18n.js"></script><script src="app.js"></script>
+</body></html>
